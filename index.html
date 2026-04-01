@@ -31,7 +31,6 @@
       padding: 48px 24px;
     }
 
-    /* Subtle grain texture */
     body::before {
       content: '';
       position: fixed;
@@ -122,13 +121,23 @@
       margin-bottom: 20px;
     }
 
-    .email-link {
+    .email-address {
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+      margin-bottom: 16px;
+    }
+
+    .copy-btn {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: var(--ink);
+      background: #1A1410;
       color: #F7F4EE;
-      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
       font-size: 13px;
       font-weight: 500;
       letter-spacing: 0.04em;
@@ -137,12 +146,16 @@
       transition: background 0.2s ease, transform 0.15s ease;
     }
 
-    .email-link:hover {
+    .copy-btn:hover {
       background: var(--accent);
       transform: translateY(-1px);
     }
 
-    .email-link svg {
+    .copy-btn.copied {
+      background: #2A7A4A;
+    }
+
+    .copy-btn svg {
       flex-shrink: 0;
     }
 
@@ -189,9 +202,20 @@
         --card: #1E1B18;
         --border: #2A2520;
       }
+      .copy-btn {
+        background: #F0EBE3;
+        color: #1A1410;
+      }
+      .copy-btn:hover {
+        background: var(--accent);
+        color: #F0EBE3;
+      }
+      .copy-btn.copied {
+        background: #2A7A4A;
+        color: #F0EBE3;
+      }
     }
 
-    /* Fade-in animation */
     .wrap > * {
       animation: fadeUp 0.5s ease both;
     }
@@ -218,14 +242,15 @@
     <div class="card">
       <p class="card-label">Get in touch</p>
       <h2>Contact Support</h2>
-      <p>For bug reports, feature requests, or any questions about any of my apps — just send me an email.</p>
-      <a class="email-link" href="mailto:lpgreat@qq.com">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="2" y="4" width="20" height="16" rx="2"/>
-          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+      <p>For bug reports, feature requests, or any questions about my apps — send me an email.</p>
+      <p class="email-address">lpgreat@qq.com</p>
+      <button class="copy-btn" onclick="copyEmail(this)">
+        <svg id="copy-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="9" y="9" width="13" height="13" rx="2"/>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
         </svg>
-        lpgreat@qq.com
-      </a>
+        <span>Copy Email</span>
+      </button>
     </div>
 
     <div class="card">
@@ -247,5 +272,22 @@
 
     <footer>© 2025 Perry Lee · All rights reserved</footer>
   </div>
+
+  <script>
+    function copyEmail(btn) {
+      navigator.clipboard.writeText('lpgreat@qq.com').then(() => {
+        const span = btn.querySelector('span');
+        const svg = btn.querySelector('svg');
+        btn.classList.add('copied');
+        span.textContent = 'Copied!';
+        svg.innerHTML = '<polyline points="20 6 9 17 4 12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';
+        setTimeout(() => {
+          btn.classList.remove('copied');
+          span.textContent = 'Copy Email';
+          svg.innerHTML = '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2v1"/>';
+        }, 2000);
+      });
+    }
+  </script>
 </body>
 </html>
